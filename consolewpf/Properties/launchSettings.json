@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "DanceStudioDesktop": {
+      "commandName": "Project",
+      "commandLineArgs": "--stat"
+    },
+    "DanceStudioDesktop_Console": {
+      "commandName": "Project",
+      "commandLineArgs": "--stat"
+    }
+  }
+}

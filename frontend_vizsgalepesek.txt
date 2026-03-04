@@ -1,0 +1,45 @@
+---TERMINAL------------------------------
+npm create vite@latest vizsga-frontend
+React
+TypeScript
+no
+no
+cd vizsga-frontend
+npm i
+code .
+
+---VSCODE--------------------------------
+App.css és index.css tartalmánask törlése
+
+App.tsx return ágában minden sor törlése
+
+App.tsx:
+	interface Adat{
+		mezo1: tipus;
+		mezo2: tipus
+	}
+	const [adatok, setAdatok] = useState<Adat[]>([])
+	
+	const fetchAdatok = async () => {
+		const res = await fetch("http://localhost:3000/apiVégpont")
+		const data = await res.JSON()
+		setAdatok(data)
+	}
+	
+	useEffect(() => {
+		fetchAdatok()
+	}, [])
+	
+	return <>
+		<div>
+		{adatok.map((adat)=;(
+			<ul key={adat.id}>
+				<li>{adat.mezo1}</li>
+				<li>{adat.mezo2}</li>
+			</ul>
+		))}
+		</div>
+	</>
+	
+---TERMINAL------------------------------
+npm run dev

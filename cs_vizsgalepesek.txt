@@ -1,0 +1,97 @@
+wpf projekt létrehozása
+
+Program.cs létrehozása
+Database.cs létrehozása
+Statisztika.cs létrehozása
+Adat.cs létrehozása
+
+minden osztály public
+
+	
+NuGet packages -> mysql.data
+
+Application Start options -> copy, rename -> ProjektNev_Console, --stat
+
+solution properties -> console application -> StarupObject -> ProjektNev.Program
+
+ProjektNev_Console
+
+
+
+-----------------------------
+Program.cs:
+
+	[STAThread]
+	public static void Main(string[] args){
+		if(args.Length > 0 && args[0] == "--stat"){
+			Console.WriteLine("Console app running") // tesztelésre, hogy működik-e
+			// később Statisztika.Run(); -> itt futnak le a feladatok
+		} else {
+			var app = new App();
+			app.InitializeComponent();
+			app.Run();
+		}
+	}
+	
+	
+	
+-----------------------------
+Adat.cs:
+	private long mezo1;
+	private string mezo2;
+	private int mezo3;
+
+//kijeloles -> constructor, encapuslate fields (but use fields), (ha a feladat kéri akkor kitörölni a setter-t)
+
+
+
+-----------------------------
+Database.cs:
+	private const string ConncetionString = "Server=localhost;Database=adatbazis;Uid=root;Pwd=;";
+	
+	public static List<Adat> GetAdatok()
+	{
+	    var lista = new List<Adat>();
+	    using (var conn = new MySqlConnection(ConnectionString))
+	    {
+	        conn.Open();
+	        string query = "SELECT mezo1, mezo2, mezo3 FROM tabla";
+	        using (var cmd = new MySqlCommand(query, conn))
+	        using (var reader = cmd.ExecuteReader())
+	        {
+	            while (reader.Read())
+	            {
+	                long mezo1 = reader.GetInt64("mezo1");
+	                string mezo2 = reader.GetString("mezo2");
+	                int mezo3 = reader.GetInt32("mezo3");
+	                adatLista.Add(new Adat(mezo1, mezo2, mezo3));
+	            }
+	        }
+	    }
+	    return lista;
+	}
+	
+	
+	
+-----------------------------
+Statisztika.cs:
+	private static List<Course> adatLista = new List<Course>();
+
+	public static void Run()
+	{
+	    try
+	    {
+	        LoadAdat();	
+	
+	    } catch (Exception ex)
+	    {
+	        Console.WriteLine("Nem sikerült kapcsolódni az adatbázishoz!"+ex.Message);
+	        return;
+	    }
+	}
+	
+	private static void LoadAdat()
+	{
+	    adatLista = Database.GetAdatok();
+	}
+

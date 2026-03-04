@@ -1,0 +1,64 @@
+---TERMINAL------------------------------
+mkdir vizsga-backend
+git clone github.com/hgabor/nest-js-keretrendszer .
+rm .git -> y
+npm i
+code .
+
+---VSCODE--------------------------------
+.env.example -> .env
+DATABASE_URL -> root, adatbázis
+
+---TERMINAL------------------------------
+npx prisma db pull
+
+---VSCODE--------------------------------
+prisma.schema:
+	megadott tábla{
+		megadott[] táblaNév
+	}
+
+	model táblaNév {
+		id BigInt @id @default(autoincrement())
+		mezo1 string
+	}
+	
+	// shift + alt + f
+	
+---TERMINAL------------------------------
+npx prisma db push
+npx prisma generate
+
+---VSCODE--------------------------------
+seed.ts:
+	// böngészőbe -> prisma seed -> másolás
+	// faker telepítése és használata mintaadatokhoz
+	
+---TERMINAL------------------------------
+npx tsx prisma/seed.ts
+
+---VSCODE--------------------------------
+main.ts:
+	// böngésző bigint to json -> utolsó sorba beillesztés
+	
+---TERMINAL------------------------------
+nest g resource megadottTáblaNeve
+REST API
+y
+
+---VSCODE--------------------------------
+megadottNév.module.ts:
+	providers: [PrismaService]
+	
+
+megadottNév.service.ts:
+	// feladatban leírt végpontok létrehozása
+
+megadott.Név.controller.ts:
+	// feladatban megadott végpont linkek bállítása
+	
+---TERMINAL------------------------------
+npm run start:dev
+
+---VSCODE--------------------------------
+ThunderClinet -> tesztelés
